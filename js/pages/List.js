@@ -54,6 +54,10 @@ export default {
                             <div class="type-title-sm">FPS</div>
                             <p>{{ level.password || 'Any' }}</p>
                         </li>
+                        <li>
+                            <div class="type-title-sm">Spam Method</div>
+                            <p>{{ level.spamMethod || 'Any' }}</p>
+                        </li>
                     </ul>
                     <h2>Records</h2>
                     <p v-if="selected + 1 <= 75"><strong>{{ level.percentToQualify }}%</strong> or better to qualify</p>
