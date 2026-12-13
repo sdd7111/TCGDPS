@@ -1,5 +1,5 @@
 import { fetchList } from '../content.js';
-import { getThumbnailFromId, getYoutubeIdFromUrl, shuffle } from '../util.js';
+import { getThumbnail, shuffle } from '../util.js';
 
 import Spinner from '../components/Spinner.js';
 import Btn from '../components/Btn.js';
@@ -43,7 +43,7 @@ export default {
                         <!-- Completed Levels -->
                         <div class="level" v-for="(level, i) in levels.slice(0, progression.length)">
                             <a :href="level.video" class="video">
-                                <img :src="getThumbnailFromId(getYoutubeIdFromUrl(level.video))" alt="">
+                                <img :src="getThumbnail(level.video)" alt="">
                             </a>
                             <div class="meta">
                                 <p>#{{ level.rank }}</p>
@@ -54,7 +54,7 @@ export default {
                         <!-- Current Level -->
                         <div class="level" v-if="!hasCompleted">
                             <a :href="currentLevel.video" target="_blank" class="video">
-                                <img :src="getThumbnailFromId(getYoutubeIdFromUrl(currentLevel.video))" alt="">
+                                <img :src="getThumbnail(currentLevel.video)" alt="">
                             </a>
                             <div class="meta">
                                 <p>#{{ currentLevel.rank }}</p>
@@ -78,7 +78,7 @@ export default {
                         <template v-if="givenUp && showRemaining">
                             <div class="level" v-for="(level, i) in levels.slice(progression.length + 1, levels.length - currentPercentage + progression.length)">
                                 <a :href="level.video" target="_blank" class="video">
-                                    <img :src="getThumbnailFromId(getYoutubeIdFromUrl(level.video))" alt="">
+                                    <img :src="getThumbnail(level.video)" alt="">
                                 </a>
                                 <div class="meta">
                                     <p>#{{ level.rank }}</p>
@@ -155,8 +155,7 @@ export default {
     },
     methods: {
         shuffle,
-        getThumbnailFromId,
-        getYoutubeIdFromUrl,
+        getThumbnail,
         async onStart() {
             if (this.isActive) {
                 this.showToast('Give up before starting a new roulette.');
