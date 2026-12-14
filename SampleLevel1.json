@@ -1,0 +1,18 @@
+{
+    "id": 1,
+    "name": "name",
+    "author": "uploader",
+    "creators": ["name1", "name2", "name3"],
+    "verifier": "verifier",
+    "verification": "link",
+    "percentToQualify": "100",
+    "password": "None",
+    "records": [
+        {
+            "user": "victor1",
+            "link": "link",
+            "percent": 100,
+            "hz": 360
+        }
+    ]
+}
